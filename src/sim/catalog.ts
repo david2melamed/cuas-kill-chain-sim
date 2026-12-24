@@ -1,0 +1,90 @@
+import type { DefenseKind, DefenseSpec, DroneType, ThreatSpec } from './types'
+
+export const DEFENSE_CATALOG: Record<DefenseKind, DefenseSpec> = {
+  radar: {
+    kind: 'radar',
+    name: 'Medium-Range Radar',
+    short: 'RADAR',
+    rangeM: 2000,
+    capex: 250_000,
+    lockTimeS: 0.5,
+  },
+  optical: {
+    kind: 'optical',
+    name: 'Optical / Acoustic Sensor',
+    short: 'EO-IR',
+    rangeM: 900,
+    capex: 45_000,
+    lockTimeS: 0.3,
+  },
+  ew: {
+    kind: 'ew',
+    name: 'Directional EW Jammer',
+    short: 'EW',
+    rangeM: 1200,
+    capex: 120_000,
+    sectorDeg: 70,
+    capacity: 6,
+    pJamPerSec: 0.5,
+    salvoCost: 0,
+  },
+  interceptor: {
+    kind: 'interceptor',
+    name: 'Interceptor Drone',
+    short: 'INT',
+    rangeM: 1400,
+    capex: 80_000,
+    speedMps: 75,
+    salvoCost: 5_000,
+    magazine: 12,
+    reloadS: 4,
+    pk: 0.85,
+  },
+  missile: {
+    kind: 'missile',
+    name: 'C-UAS Turret',
+    short: 'SAM',
+    rangeM: 1800,
+    capex: 600_000,
+    speedMps: 220,
+    salvoCost: 35_000,
+    magazine: 6,
+    reloadS: 6,
+    pk: 0.92,
+  },
+}
+
+export const THREAT_CATALOG: Record<DroneType, ThreatSpec> = {
+  rf_fpv: {
+    type: 'rf_fpv',
+    name: 'RF FPV Drone',
+    short: 'FPV',
+    speedMps: 32,
+    unitCost: 800,
+    ewImmune: false,
+    jamFactor: 1,
+    priority: 1,
+  },
+  fiber_optic: {
+    type: 'fiber_optic',
+    name: 'Fiber-Optic FPV',
+    short: 'FO',
+    speedMps: 28,
+    unitCost: 2_200,
+    ewImmune: true,
+    jamFactor: 0,
+    priority: 2,
+  },
+  owa: {
+    type: 'owa',
+    name: 'One-Way Attack',
+    short: 'OWA',
+    speedMps: 52,
+    unitCost: 30_000,
+    ewImmune: false,
+    jamFactor: 0.25,
+    priority: 3,
+  },
+}
+
+export const DEFENSE_ORDER: DefenseKind[] = ['radar', 'optical', 'ew', 'interceptor', 'missile']
